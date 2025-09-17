@@ -41,6 +41,34 @@ public class Board {
         blackPieces.add(new Rook(7, 7));
     }
 
+    public void printBoard() {
+        char[][] board = new char[8][8];
+
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                board[i][j] = '.';
+            }
+        }
+
+        for (Piece p : whitePieces) {
+            board[p.getX()][p.getY()] = p.getSymbol();
+        }
+
+        for (Piece p : blackPieces) {
+            board[p.getX()][p.getY()] = p.getSymbol();
+        }
+
+        System.out.println("Board:");
+
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                System.out.print(board[j][i]);
+            }
+
+            System.out.println("");
+        }
+    }
+
     public void printMaterial() {
         int totalWhite = 0;
         int totalBlack = 0;
